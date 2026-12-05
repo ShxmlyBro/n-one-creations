@@ -24,8 +24,8 @@ final class Database
             } catch (PDOException $e) {
                 // Plain-English hint for the most common setup problems (no password is ever shown)
                 $hint = match ((int) ($e->errorInfo[1] ?? $e->getCode())) {
-                    1045    => 'MySQL rejected the username or password. DB_USER / DB_PASS in .env must match the MySQL user (see README: "Create the database").',
-                    1049    => 'The database named in DB_NAME does not exist yet. Create it (see README) and run php bin/migrate.php.',
+                    1045    => 'MySQL rejected the username or password. DB_USER / DB_PASS in .env must match the MySQL user (see GUIDE.md: "Create the database").',
+                    1049    => 'The database named in DB_NAME does not exist yet. Create it (see GUIDE.md) and run php bin/migrate.php.',
                     2002    => 'Could not reach MySQL. Is it running? On a Mac: brew services start mysql',
                     default => 'Could not connect to the database.',
                 };
