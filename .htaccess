@@ -1,0 +1,34 @@
+# N One Creations: put this whole project folder into htdocs (or public_html).
+# Visitors can only reach files inside public/. Everything else (code, .env,
+# templates, logs) is hidden and answers "404 Not Found".
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Force HTTPS. Turn this on (remove the # from the next 3 lines) only
+  #    AFTER https://your-site works, or the site will stop loading.
+  # RewriteCond %{HTTPS} off
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2) Let the hosting company's SSL check through
+  RewriteRule ^\.well-known/ - [L]
+
+  # 3) Hidden files (.env, .git, .htaccess) and private folders/files: pretend they don't exist
+  RewriteRule (^|/)\. - [R=404,L]
+  RewriteRule ^(app|bin|config|database|lib|storage|templates|tests|dist)(/|$) - [R=404,L]
+  RewriteRule ^(translations|_to_delete)(/|$) - [R=404,L]
+  RewriteRule \.(md|sql|log|sh|lock|example)$ - [R=404,L]
+  RewriteRule ^dev-router\.php$ - [R=404,L]
+
+  # 4) Everything else is served from public/
+  RewriteCond %{REQUEST_URI} !^/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Second line of defence if rewriting is ever switched off
+<FilesMatch "^\.(env|git|htaccess|DS_Store)">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,12 @@
+.env
+dist/
+storage/logs/*.log
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store
+storage/mail/*
+!storage/mail/.gitkeep
+
+# Not part of the project
+_to_delete/
+.vscode/

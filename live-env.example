@@ -1,0 +1,29 @@
+# LIVE SERVER settings. Copy this file to a file named .env on the server
+# (in the same folder as app/, public/, templates/ ...). Never share it.
+
+APP_ENV=production
+APP_URL=https://your-site.infinityfreeapp.com
+APP_DEBUG=false
+
+# From your hosting control panel > MySQL Databases
+DB_HOST=sqlXXX.infinityfree.com
+DB_PORT=3306
+DB_NAME=if0_XXXXXXXX_noc
+DB_USER=if0_XXXXXXXX
+DB_PASS=
+
+# Gmail SMTP (same App Password you use on your Mac is fine)
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USER=nonewallprint@gmail.com
+MAIL_PASS=
+MAIL_TO=nonewallprint@gmail.com
+
+# A NEW random key for the live site (do not reuse your Mac's key). Make one on your Mac with:
+#   php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
+APP_KEY=
+
+# Turns on the one-time setup page at /install. Make one with:
+#   php -r 'echo bin2hex(random_bytes(16)), PHP_EOL;'
+# Delete this line after setup is finished.
+INSTALL_TOKEN=
