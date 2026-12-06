@@ -110,6 +110,10 @@ $opt = '<em class="opt">' . e(t('optional')) . '</em>';
         <span class="contact-icon"><?= icon('insta') ?></span>
         <span class="contact-label">Instagram</span><span class="contact-value"><?= e($c['instagram_handle']) ?></span>
       </a>
+      <a class="contact-card" href="<?= e($c['facebook']) ?>" target="_blank" rel="noopener">
+        <span class="contact-icon"><?= icon('facebook') ?></span>
+        <span class="contact-label">Facebook</span><span class="contact-value"><?= e($c['facebook_handle']) ?></span>
+      </a>
       <div class="contact-card is-static">
         <span class="contact-icon"><?= icon('pin') ?></span>
         <span class="contact-label"><?= e(t('Based in')) ?></span><span class="contact-value"><?= e(t('{city}, {country}. We travel all island.', ['city' => t($c['city']), 'country' => t($c['country'])])) ?></span>

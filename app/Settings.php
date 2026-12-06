@@ -31,6 +31,7 @@ final class Settings
                 'contact.phone'     => ['type' => 'phone', 'label' => 'Phone and WhatsApp number'],
                 'contact.email'     => ['type' => 'email', 'label' => 'Public email address'],
                 'contact.instagram' => ['type' => 'url', 'label' => 'Instagram link'],
+                'contact.facebook'  => ['type' => 'facebook', 'label' => 'Facebook page link'],
                 'contact.city'      => ['type' => 'text', 'label' => 'Based in (town)', 'max' => 60],
             ],
             'Website text' => [
@@ -165,6 +166,15 @@ final class Settings
                         } else {
                             $save[$key] = 'https://instagram.com/' . $m[2];
                             $save['contact.instagram_handle'] = '@' . $m[2];
+                        }
+                        break;
+                    case 'facebook':
+                        // Accepts facebook.com, www., web. and m. links; saved in one standard form
+                        if (!preg_match('#^https://(www\.|web\.|m\.)?facebook\.com/([A-Za-z0-9.\-]{3,80})/?$#', $str, $m)) {
+                            $errors[$name] = 'Enter your Facebook page link, e.g. https://www.facebook.com/n.one.creationslk';
+                        } else {
+                            $save[$key] = 'https://www.facebook.com/' . $m[2];
+                            $save['contact.facebook_handle'] = $m[2];
                         }
                         break;
                 }

@@ -43,7 +43,7 @@ $val = function (string $key) use ($old) {
             <?php foreach ($f['options'] as $ov => $ol): ?><option value="<?= $ov ?>" <?= (string) $v === (string) $ov ? 'selected' : '' ?>><?= e($ol) ?></option><?php endforeach; ?>
           </select>
         <?php else: ?>
-          <input type="<?= ['int' => 'number', 'time' => 'time', 'email' => 'email', 'url' => 'url', 'phone' => 'tel'][$f['type']] ?? 'text' ?>" name="<?= $name ?>" value="<?= e((string) $v) ?>"
+          <input type="<?= ['int' => 'number', 'time' => 'time', 'email' => 'email', 'url' => 'url', 'facebook' => 'url', 'phone' => 'tel'][$f['type']] ?? 'text' ?>" name="<?= $name ?>" value="<?= e((string) $v) ?>"
             <?= isset($f['min']) ? 'min="' . (int) $f['min'] . '" max="' . (int) $f['max'] . '"' : '' ?> <?= $f['type'] === 'text' ? 'maxlength="' . (int) $f['max'] . '"' : '' ?><?= $inv ?><?= $la ?>>
         <?php endif; ?>
         <?php if ($err): ?><p class="field-error"><?= e($err) ?></p><?php endif; ?>

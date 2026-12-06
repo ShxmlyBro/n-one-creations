@@ -43,7 +43,7 @@ $c           = site('contact');
     'email'       => $c['email'],
     'address'     => ['@type' => 'PostalAddress', 'addressLocality' => $c['city'], 'addressCountry' => 'LK'],
     'areaServed'  => ['@type' => 'Country', 'name' => 'Sri Lanka'],
-    'sameAs'      => [$c['instagram']],
+    'sameAs'      => array_values(array_filter([$c['instagram'], $c['facebook'] ?? null])),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?= js_i18n() ?><script src="<?= asset('js/site.js') ?>" defer></script>
 <script src="<?= asset('js/theme.js') ?>" defer></script>

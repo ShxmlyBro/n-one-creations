@@ -17,6 +17,8 @@ return [
         'email'         => 'nonewallprint@gmail.com',
         'instagram'     => 'https://instagram.com/n_one_creations',
         'instagram_handle' => '@n_one_creations',
+        'facebook'      => 'https://www.facebook.com/n.one.creationslk',
+        'facebook_handle' => 'n.one.creationslk',
         'city'          => 'Galle',
         'country'       => 'Sri Lanka',
         'service_area'  => 'All island',

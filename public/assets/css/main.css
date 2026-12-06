@@ -299,6 +299,7 @@ a:hover { color: var(--heading); }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.contact-grid .contact-card-wide { grid-column: 1 / -1; }
 @media (max-width: 960px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .contact-grid { grid-template-columns: 1fr; } }
 .contact-card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .9rem; align-items: center; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--card); transition: border-color .2s, box-shadow .2s, transform .2s; }

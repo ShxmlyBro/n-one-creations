@@ -26,6 +26,7 @@
         <li><a href="<?= e(whatsapp_url()) ?>" rel="noopener" target="_blank"><?= icon('chat') ?>WhatsApp</a></li>
         <li><a href="mailto:<?= e($c['email']) ?>"><?= icon('mail') ?><?= e($c['email']) ?></a></li>
         <li><a href="<?= e($c['instagram']) ?>" rel="noopener" target="_blank"><?= icon('insta') ?><?= e($c['instagram_handle']) ?></a></li>
+        <li><a href="<?= e($c['facebook']) ?>" rel="noopener" target="_blank"><?= icon('facebook') ?>Facebook</a></li>
       </ul>
     </div>
   </div>

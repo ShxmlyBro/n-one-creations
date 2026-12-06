@@ -149,11 +149,15 @@ $examples = [[8, 6], [10, 8], [12, 10]];
         <span class="contact-icon"><?= icon('insta') ?></span>
         <span class="contact-label">Instagram</span><span class="contact-value"><?= e($c['instagram_handle']) ?></span>
       </a>
+      <a class="contact-card" href="<?= e($c['facebook']) ?>" target="_blank" rel="noopener">
+        <span class="contact-icon"><?= icon('facebook') ?></span>
+        <span class="contact-label">Facebook</span><span class="contact-value"><?= e($c['facebook_handle']) ?></span>
+      </a>
       <a class="contact-card" href="/contact">
         <span class="contact-icon"><?= icon('chat') ?></span>
         <span class="contact-label"><?= e(t('Message')) ?></span><span class="contact-value"><?= e(t('Send us a message')) ?></span>
       </a>
-      <div class="contact-card is-static">
+      <div class="contact-card is-static contact-card-wide">
         <span class="contact-icon"><?= icon('pin') ?></span>
         <span class="contact-label"><?= e(t('Based in')) ?></span><span class="contact-value"><?= e(t('{city}, {country} · serving all island', ['city' => t($c['city']), 'country' => t($c['country'])])) ?></span>
       </div>
